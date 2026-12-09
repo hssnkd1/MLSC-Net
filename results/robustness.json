@@ -1,0 +1,111 @@
+{
+  "association_all_levels": {
+    "n_patients": 218,
+    "n_discs": 1041,
+    "n_herniated": 67,
+    "adjusted_geometric_mean_difference_pct": -17.921579757562387,
+    "patient_cluster_bootstrap_ci95_pct": [
+      -26.06364822509779,
+      -7.805918960061075
+    ],
+    "valid_bootstrap": 2000
+  },
+  "association_exclude_level_1": {
+    "n_patients": 218,
+    "n_discs": 872,
+    "n_herniated": 49,
+    "adjusted_geometric_mean_difference_pct": -20.223022700172393,
+    "patient_cluster_bootstrap_ci95_pct": [
+      -31.366918008755537,
+      -7.5188731289371225
+    ],
+    "valid_bootstrap": 2000
+  },
+  "cv_all_levels": {
+    "n_patients": 218,
+    "n_discs": 1090,
+    "n_herniated": 70,
+    "models": {
+      "level_only": {
+        "roc_auc": 0.6955042016806722,
+        "average_precision": 0.09992521613925517,
+        "brier": 0.0587837885681616
+      },
+      "local_full": {
+        "roc_auc": 0.730406162464986,
+        "average_precision": 0.1360288788243227,
+        "brier": 0.058122183604081404
+      },
+      "local_without_si_extent": {
+        "roc_auc": 0.7380532212885155,
+        "average_precision": 0.13686363328422127,
+        "brier": 0.05804984868981706
+      },
+      "multilevel_full": {
+        "roc_auc": 0.7765966386554621,
+        "average_precision": 0.19544021350253366,
+        "brier": 0.05642098389521266
+      },
+      "multilevel_without_si_extent": {
+        "roc_auc": 0.7865126050420168,
+        "average_precision": 0.21080301506563637,
+        "brier": 0.05556175165123708
+      }
+    }
+  },
+  "cv_exclude_level_1": {
+    "n_patients": 218,
+    "n_discs": 872,
+    "n_herniated": 49,
+    "models": {
+      "level_only": {
+        "roc_auc": 0.7604954496987132,
+        "average_precision": 0.12455726656034895,
+        "brier": 0.04979650779424522
+      },
+      "local_full": {
+        "roc_auc": 0.7944801249783024,
+        "average_precision": 0.23876220208897517,
+        "brier": 0.0485291600660103
+      },
+      "local_without_si_extent": {
+        "roc_auc": 0.7927443152230514,
+        "average_precision": 0.2536019088100663,
+        "brier": 0.04862927339816561
+      },
+      "multilevel_full": {
+        "roc_auc": 0.793240260867409,
+        "average_precision": 0.22739109122457363,
+        "brier": 0.04902431572131158
+      },
+      "multilevel_without_si_extent": {
+        "roc_auc": 0.802688025392417,
+        "average_precision": 0.22472610842902832,
+        "brier": 0.048570303671363536
+      }
+    }
+  },
+  "canal_availability_by_level": {
+    "1": {
+      "total": 218,
+      "available": 169
+    },
+    "2": {
+      "total": 218,
+      "available": 218
+    },
+    "3": {
+      "total": 218,
+      "available": 218
+    },
+    "4": {
+      "total": 218,
+      "available": 218
+    },
+    "5": {
+      "total": 218,
+      "available": 218
+    }
+  },
+  "interpretation": "Association, not causal effect or direct neural compression. Complete-case log area; adjustment for relative level only. Sensitivity models fixed hyperparameters and internal grouped cross-validation. No external validation."
+}
