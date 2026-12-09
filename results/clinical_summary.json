@@ -1,0 +1,45 @@
+{
+  "source_run": "48399831288",
+  "source_artifact": "16333029188",
+  "dataset_doi": "10.5281/zenodo.10159290",
+  "patients": 218,
+  "mask_files": 447,
+  "grading_rows": 1520,
+  "unique_patient_level_keys": 1520,
+  "abnormalities": {
+    "disc_herniation": 72,
+    "disc_bulging": 746,
+    "disc_narrowing": 544,
+    "spondylolisthesis": 42,
+    "lower_endplate": 623,
+    "upper_endplate": 614,
+    "modic_nonzero": 514
+  },
+  "pfirrmann": [
+    286,
+    341,
+    418,
+    291,
+    184
+  ],
+  "herniated_levels_per_patient": {
+    "0": 153,
+    "1": 59,
+    "2": 5,
+    "3": 1
+  },
+  "levels_per_patient": {
+    "5": 1,
+    "6": 72,
+    "7": 90,
+    "8": 42,
+    "9": 13
+  },
+  "mask_archive": {
+    "extensions": {
+      "mha": 447
+    },
+    "total_uncompressed_bytes": 87032277
+  },
+  "caution": "All annotated levels, not just lumbar levels 1–5. Only six patients have multiple recorded herniations. Counts are descriptive."
+}
