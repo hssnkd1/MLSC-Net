@@ -1,0 +1,29 @@
+name: Axial ingestion fixture tests and published aggregate analysis
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/axial-audit.yml'
+      - 'scripts/axial_annotations.py'
+      - 'scripts/aisslab_aggregate.py'
+      - 'tests/test_axial_annotations.py'
+      - 'data/aisslab_published_counts.csv'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Synthetic XML fixture tests
+        run: python -m unittest discover -s tests -p test_axial_annotations.py -v
+      - name: Published aggregate analysis
+        run: python scripts/aisslab_aggregate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aisslab-aggregate
+          path: results/aisslab_aggregate.json
