@@ -1,0 +1,187 @@
+{
+  "convergence": [
+    {
+      "intervals": 32,
+      "relative_l2_error": 0.0007927040818615793
+    },
+    {
+      "intervals": 64,
+      "relative_l2_error": 0.00019816568798290725
+    },
+    {
+      "intervals": 128,
+      "relative_l2_error": 0.000049540774435623347
+    },
+    {
+      "intervals": 256,
+      "relative_l2_error": 0.000012385153108744556
+    },
+    {
+      "intervals": 512,
+      "relative_l2_error": 0.0000030962857455419645
+    }
+  ],
+  "observed_orders": [
+    2.0000752210576405,
+    2.0000188577117504,
+    2.000004717687847,
+    2.0000011796033386
+  ],
+  "scenarios": [
+    {
+      "foundation_kappa": 0,
+      "width_fraction": 0.04,
+      "case": "single",
+      "peak_normalized_response": 0.0018353337428768678,
+      "peak_normalized_curvature": 0.0213250740033109,
+      "relative_grid_difference": 0.00000482429412585136
+    },
+    {
+      "foundation_kappa": 0,
+      "width_fraction": 0.04,
+      "case": "two",
+      "peak_normalized_response": 0.0036420696534094884,
+      "peak_normalized_curvature": 0.03509262771292506,
+      "relative_grid_difference": 0.000004709211562133739
+    },
+    {
+      "foundation_kappa": 0,
+      "width_fraction": 0.08,
+      "case": "single",
+      "peak_normalized_response": 0.0035806908957762957,
+      "peak_normalized_curvature": 0.03967884503286606,
+      "relative_grid_difference": 0.0000048038579202455715
+    },
+    {
+      "foundation_kappa": 0,
+      "width_fraction": 0.08,
+      "case": "two",
+      "peak_normalized_response": 0.007115971768788268,
+      "peak_normalized_curvature": 0.06980734199886428,
+      "relative_grid_difference": 0.000004707017792341104
+    },
+    {
+      "foundation_kappa": 0,
+      "width_fraction": 0.12,
+      "case": "single",
+      "peak_normalized_response": 0.005155477150535762,
+      "peak_normalized_curvature": 0.055072638620977714,
+      "relative_grid_difference": 0.000004738504848363601
+    },
+    {
+      "foundation_kappa": 0,
+      "width_fraction": 0.12,
+      "case": "two",
+      "peak_normalized_response": 0.010263056225097399,
+      "peak_normalized_curvature": 0.1016452218954604,
+      "relative_grid_difference": 0.000004663950057418796
+    },
+    {
+      "foundation_kappa": 100,
+      "width_fraction": 0.04,
+      "case": "single",
+      "peak_normalized_response": 0.0009239697015177872,
+      "peak_normalized_curvature": 0.012908781774415144,
+      "relative_grid_difference": 0.0000030356909190368034
+    },
+    {
+      "foundation_kappa": 100,
+      "width_fraction": 0.04,
+      "case": "two",
+      "peak_normalized_response": 0.0017982458499109831,
+      "peak_normalized_curvature": 0.01764602467905167,
+      "relative_grid_difference": 0.000002346758992350342
+    },
+    {
+      "foundation_kappa": 100,
+      "width_fraction": 0.08,
+      "case": "single",
+      "peak_normalized_response": 0.001796565302713667,
+      "peak_normalized_curvature": 0.023050049485158767,
+      "relative_grid_difference": 0.000002920630265185246
+    },
+    {
+      "foundation_kappa": 100,
+      "width_fraction": 0.08,
+      "case": "two",
+      "peak_normalized_response": 0.0035146711865039738,
+      "peak_normalized_curvature": 0.03425448709995796,
+      "relative_grid_difference": 0.0000023309517401494633
+    },
+    {
+      "foundation_kappa": 100,
+      "width_fraction": 0.12,
+      "case": "single",
+      "peak_normalized_response": 0.0025761295819493606,
+      "peak_normalized_curvature": 0.03082109460648562,
+      "relative_grid_difference": 0.0000027490625498779417
+    },
+    {
+      "foundation_kappa": 100,
+      "width_fraction": 0.12,
+      "case": "two",
+      "peak_normalized_response": 0.005069071805903361,
+      "peak_normalized_curvature": 0.050371400345743035,
+      "relative_grid_difference": 0.0000022826727216353046
+    },
+    {
+      "foundation_kappa": 1000,
+      "width_fraction": 0.04,
+      "case": "single",
+      "peak_normalized_response": 0.00020278978013318915,
+      "peak_normalized_curvature": 0.00532210057921759,
+      "relative_grid_difference": 0.000005206065704337234
+    },
+    {
+      "foundation_kappa": 1000,
+      "width_fraction": 0.04,
+      "case": "two",
+      "peak_normalized_response": 0.00032467607498413504,
+      "peak_normalized_curvature": 0.00430822937046638,
+      "relative_grid_difference": 0.0000018128124680278654
+    },
+    {
+      "foundation_kappa": 1000,
+      "width_fraction": 0.08,
+      "case": "single",
+      "peak_normalized_response": 0.0003834499200668511,
+      "peak_normalized_curvature": 0.00840410915315034,
+      "relative_grid_difference": 0.00000440951485492413
+    },
+    {
+      "foundation_kappa": 1000,
+      "width_fraction": 0.08,
+      "case": "two",
+      "peak_normalized_response": 0.0006367158406091099,
+      "peak_normalized_curvature": 0.006865115433936416,
+      "relative_grid_difference": 0.000001107418854839907
+    },
+    {
+      "foundation_kappa": 1000,
+      "width_fraction": 0.12,
+      "case": "single",
+      "peak_normalized_response": 0.0005316510767723986,
+      "peak_normalized_curvature": 0.010038704485493245,
+      "relative_grid_difference": 0.0000036320459914408406
+    },
+    {
+      "foundation_kappa": 1000,
+      "width_fraction": 0.12,
+      "case": "two",
+      "peak_normalized_response": 0.0009187092267236597,
+      "peak_normalized_curvature": 0.009319080798308444,
+      "relative_grid_difference": 6.750483048959891e-7
+    }
+  ],
+  "superposition_relative_error": 1.059434071520054e-17,
+  "reference_si_span_mm": {
+    "L1": 63.542170368608296,
+    "L2": 85.43924685848465,
+    "L3": 92.56898648670327,
+    "L4": 82.66798860654357,
+    "L5": 77.53749780995363,
+    "S1": 69.78397069938823,
+    "S2": 63.35763535108538
+  },
+  "scope": "Dimensionless illustrative transverse beam response, with arbitrary normalized loads and support stiffness. SI span is a coordinate scale, not a measured beam length. No calibrated displacement, strain, stress, pressure, or diagnosis. Two loads act on one idealized domain, not measured multi-disc interactions."
+}
