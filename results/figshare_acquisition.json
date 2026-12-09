@@ -1,0 +1,78 @@
+{
+  "collection": "10.6084/m9.figshare.c.7372564",
+  "articles": [
+    {
+      "article": 26403565,
+      "files": [
+        {
+          "id": 48013579,
+          "size": 1402,
+          "extension": ".json",
+          "status": "missing_public_link_or_checksum"
+        }
+      ],
+      "doi": "10.6084/m9.figshare.26403565.v1",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "status": "manifest_accessible"
+    },
+    {
+      "article": 26403262,
+      "files": [
+        {
+          "id": 48012196,
+          "size": 2273,
+          "extension": "",
+          "status": "missing_public_link_or_checksum"
+        }
+      ],
+      "doi": "10.6084/m9.figshare.26403262.v1",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "status": "manifest_accessible"
+    },
+    {
+      "article": 26403442,
+      "files": [
+        {
+          "id": 48012544,
+          "size": 39533,
+          "extension": ".zip",
+          "status": "missing_public_link_or_checksum"
+        },
+        {
+          "id": 48012541,
+          "size": 4512571,
+          "extension": ".zip",
+          "status": "missing_public_link_or_checksum"
+        },
+        {
+          "id": 48012547,
+          "size": 602562844,
+          "extension": ".zip",
+          "status": "size_limit"
+        },
+        {
+          "id": 48111607,
+          "size": 12410,
+          "extension": ".xlsx",
+          "status": "missing_public_link_or_checksum"
+        }
+      ],
+      "doi": "10.6084/m9.figshare.26403442.v1",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "status": "manifest_accessible"
+    }
+  ],
+  "scope": "Healthy anatomical reference cohort, not clinical compression. Verified downloads remain on runner; only aggregate acquisition report retained."
+}
