@@ -1,0 +1,91 @@
+{
+  "collection": "10.6084/m9.figshare.c.7372564",
+  "articles": [
+    {
+      "article": 26403565,
+      "files": [
+        {
+          "id": 48013579,
+          "size": 1402,
+          "extension": ".json",
+          "status": "download_verified",
+          "sha256_local": "b91aa068b6ef53137c218f4803121ea6e9839acf3cfba03d2d15f4c63e7cf0c5"
+        }
+      ],
+      "doi": "10.6084/m9.figshare.26403565.v1",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "status": "manifest_accessible"
+    },
+    {
+      "article": 26403262,
+      "files": [
+        {
+          "id": 48012196,
+          "size": 2273,
+          "extension": "",
+          "status": "download_verified",
+          "sha256_local": "0b184ce76ec1256433a3515f29a4cdb389cf0355e8c72c1e3c1318f90ee827b7"
+        }
+      ],
+      "doi": "10.6084/m9.figshare.26403262.v1",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "status": "manifest_accessible"
+    },
+    {
+      "article": 26403442,
+      "files": [
+        {
+          "id": 48012544,
+          "size": 39533,
+          "extension": ".zip",
+          "status": "download_verified",
+          "sha256_local": "bd344c96f4bbc02f97f7078e0c89fcf251ecc84518f9c6424faf256000c156e6",
+          "archive_files": 56,
+          "archive_extensions": {
+            ".csv": 56
+          }
+        },
+        {
+          "id": 48012541,
+          "size": 4512571,
+          "extension": ".zip",
+          "status": "download_verified",
+          "sha256_local": "3d4edfc17469ec374d217743d82f4c39a39bbabb3473a584d37c986418ac5964",
+          "archive_files": 2316,
+          "archive_extensions": {
+            ".json": 2316
+          }
+        },
+        {
+          "id": 48012547,
+          "size": 602562844,
+          "extension": ".zip",
+          "status": "size_limit"
+        },
+        {
+          "id": 48111607,
+          "size": 12410,
+          "extension": ".xlsx",
+          "status": "download_verified",
+          "sha256_local": "6167c4f2de7a8c5790dc620f4535b470ecd82d881c965b989edc0f340a0e83ff"
+        }
+      ],
+      "doi": "10.6084/m9.figshare.26403442.v1",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "status": "manifest_accessible"
+    }
+  ],
+  "scope": "Healthy anatomical reference cohort, not clinical compression. Verified downloads remain on runner; only aggregate acquisition report retained."
+}
