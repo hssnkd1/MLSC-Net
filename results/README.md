@@ -26,3 +26,10 @@
 - Paired AUC improvement multilevel minus local 0.0461905 (patient bootstrap on fixed predictions, 95% CI [0.0075581, 0.0840926]). Average precision 0.1954402 for multilevel vs 0.1360289 for local.
 - Full machine-readable report: `multilevel_cv.json`. Internal exploratory classification from reference masks, not independent clinical diagnostic validation. Direct neural compression/clinical stenosis outcomes remain unavailable.
 - `scripts/robustness.py` tests level-adjusted canal proxy association and exclusion of level 1 / SI extent; its workflow is separate.
+
+## Robustness and association
+- Successful run: https://github.com/hssnkd1/MLSC-Net/actions/runs/48401380049. Exact output archived as `robustness.json`.
+- Level-adjusted geometric mean canal proxy difference for herniated vs nonherniated discs: -17.9216% (95% patient-cluster bootstrap CI [-26.0636%, -7.8059%], n=1041, 67 positives); after excluding relative level 1: -20.2230% (CI [-31.3669%, -7.5189%], n=872, 49 positives).
+- Removing SI extent improves full-cohort multilevel ROC-AUC from 0.776597 to 0.786513 (AP 0.210803); this is exploratory same-cohort feature selection. With level 1 excluded, reduced multilevel ROC-AUC 0.802688 but AP 0.224726 is below reduced local AP 0.253602. No universal superiority claim.
+- All missing canal proxy measurements occur at relative level 1 (49/218). Complete-case association is adjusted for relative level only, not a causal or diagnostic analysis.
+- A fixed small MLP benchmark (`scripts/neural_cv.py`) has been implemented; results require successful workflow completion.
