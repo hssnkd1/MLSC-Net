@@ -21,7 +21,7 @@ def main():
           'mean_normalized_ordinal_burden':sum(i*c[k] for i,k in enumerate(grades))/(3*n)}
     n=sum(totals.values())
     report={'source':'https://github.com/AISSLab2025/LSS-MRI-AISSLab-Dataset',
-      'dataset_doi':'10.17632/rgb77xm3jf.4','n_annotations':n,'grade_totals':totals,
+      'dataset_doi':'10.17632/rgb77xm3jf.3','n_annotations':n,'grade_totals':totals,
       'by_level':results,'any_stenosis_pct':100*(n-totals['normal'])/n,
       'moderate_or_severe_pct':100*(totals['moderate']+totals['severe'])/n,
       'mean_normalized_ordinal_burden':sum(i*totals[k] for i,k in enumerate(grades))/(3*n),
