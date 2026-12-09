@@ -1,0 +1,132 @@
+{
+  "n_patients": 218,
+  "n_discs": 1090,
+  "n_positive": 70,
+  "folds": [
+    {
+      "train_patients": 174,
+      "test_patients": 44,
+      "test_discs": 220,
+      "test_positive": 19
+    },
+    {
+      "train_patients": 174,
+      "test_patients": 44,
+      "test_discs": 220,
+      "test_positive": 12
+    },
+    {
+      "train_patients": 174,
+      "test_patients": 44,
+      "test_discs": 220,
+      "test_positive": 13
+    },
+    {
+      "train_patients": 175,
+      "test_patients": 43,
+      "test_discs": 215,
+      "test_positive": 15
+    },
+    {
+      "train_patients": 175,
+      "test_patients": 43,
+      "test_discs": 215,
+      "test_positive": 11
+    }
+  ],
+  "models": {
+    "level_only": {
+      "pooled_oof": {
+        "roc_auc": 0.6955042016806722,
+        "average_precision": 0.09992521613925517,
+        "brier": 0.0587837885681616
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.6454659751111228,
+          0.7467088775513131
+        ],
+        "average_precision": [
+          0.07901565799332361,
+          0.13256869898472418
+        ],
+        "brier": [
+          0.047797575271384334,
+          0.06991589750105746
+        ]
+      }
+    },
+    "local_geometry": {
+      "pooled_oof": {
+        "roc_auc": 0.730406162464986,
+        "average_precision": 0.1360288788243227,
+        "brier": 0.058122183604081404
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.6793334045242749,
+          0.7863044809521859
+        ],
+        "average_precision": [
+          0.10162038379933222,
+          0.20262122818595404
+        ],
+        "brier": [
+          0.04709776301706943,
+          0.06900405394706427
+        ]
+      }
+    },
+    "multilevel_geometry": {
+      "pooled_oof": {
+        "roc_auc": 0.7765966386554621,
+        "average_precision": 0.19544021350253366,
+        "brier": 0.05642098389521266
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.7195627812049584,
+          0.8293453931194216
+        ],
+        "average_precision": [
+          0.1316648002788897,
+          0.28315445940278633
+        ],
+        "brier": [
+          0.045552735971589105,
+          0.06792826263298396
+        ]
+      }
+    },
+    "random_forest_local": {
+      "pooled_oof": {
+        "roc_auc": 0.7280952380952381,
+        "average_precision": 0.14416174477444194,
+        "brier": 0.05828130032857759
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.6626488543588167,
+          0.7835917104948306
+        ],
+        "average_precision": [
+          0.10267334429174424,
+          0.21117520397708472
+        ],
+        "brier": [
+          0.04783941037827077,
+          0.06939903215392207
+        ]
+      }
+    }
+  },
+  "paired_auc_difference_multilevel_minus_local": {
+    "estimate": 0.046190476190476115,
+    "ci95": [
+      0.0075580866750473465,
+      0.08409256211446449
+    ]
+  },
+  "scope": "Exploratory internal CV on reference segmentation geometry, not image-only clinical deployment; no direct neural compression or clinical stenosis labels. Fixed hyperparameters; no external validation.",
+  "bootstrap_scope": "Resamples patients on fixed out-of-fold predictions; does not repeat model fitting."
+}
