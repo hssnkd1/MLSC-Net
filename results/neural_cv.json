@@ -1,0 +1,231 @@
+{
+  "n_patients": 218,
+  "n_discs": 1090,
+  "n_positive": 70,
+  "architecture": {
+    "hidden_layers": [
+      16,
+      8
+    ],
+    "activation": "tanh",
+    "solver": "lbfgs",
+    "alpha": 10,
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "models": {
+    "logistic_full": {
+      "pooled_oof": {
+        "roc_auc": 0.7765966386554621,
+        "average_precision": 0.19544021350253366,
+        "brier": 0.05642098389521266
+      },
+      "per_seed": [
+        {
+          "seed": 2026,
+          "roc_auc": 0.7765966386554621,
+          "average_precision": 0.19544021350253366,
+          "brier": 0.05642098389521266
+        }
+      ],
+      "convergence_warnings": 0,
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.7190547622514353,
+          0.8261465600067806
+        ],
+        "average_precision": [
+          0.13380277434241428,
+          0.28470778247088013
+        ],
+        "brier": [
+          0.04573593764561184,
+          0.06782020728727943
+        ]
+      }
+    },
+    "logistic_reduced": {
+      "pooled_oof": {
+        "roc_auc": 0.7865126050420168,
+        "average_precision": 0.21080301506563637,
+        "brier": 0.05556175165123708
+      },
+      "per_seed": [
+        {
+          "seed": 2026,
+          "roc_auc": 0.7865126050420168,
+          "average_precision": 0.21080301506563637,
+          "brier": 0.05556175165123708
+        }
+      ],
+      "convergence_warnings": 0,
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.7321179184022277,
+          0.8363592239447984
+        ],
+        "average_precision": [
+          0.14269275629805178,
+          0.3077722577122243
+        ],
+        "brier": [
+          0.04492570732605129,
+          0.06649355333499402
+        ]
+      }
+    },
+    "mlp_local": {
+      "pooled_oof": {
+        "roc_auc": 0.7253081232492997,
+        "average_precision": 0.13014666889250393,
+        "brier": 0.05805110926788266
+      },
+      "per_seed": [
+        {
+          "seed": 2026,
+          "roc_auc": 0.7253221288515406,
+          "average_precision": 0.13026463578609754,
+          "brier": 0.05805939944715701
+        },
+        {
+          "seed": 2027,
+          "roc_auc": 0.7257142857142856,
+          "average_precision": 0.13031844834145487,
+          "brier": 0.058032965258727004
+        },
+        {
+          "seed": 2028,
+          "roc_auc": 0.7254201680672269,
+          "average_precision": 0.13056738766526538,
+          "brier": 0.05806175633153744
+        }
+      ],
+      "convergence_warnings": 0,
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.6670116011169414,
+          0.7810861225426833
+        ],
+        "average_precision": [
+          0.09703740610110831,
+          0.1908135784827187
+        ],
+        "brier": [
+          0.04676649436949831,
+          0.06952790913847401
+        ]
+      }
+    },
+    "mlp_multilevel": {
+      "pooled_oof": {
+        "roc_auc": 0.7659523809523809,
+        "average_precision": 0.19672268469389376,
+        "brier": 0.05635554577257554
+      },
+      "per_seed": [
+        {
+          "seed": 2026,
+          "roc_auc": 0.7655322128851542,
+          "average_precision": 0.19576627502739763,
+          "brier": 0.056371684155012966
+        },
+        {
+          "seed": 2027,
+          "roc_auc": 0.767156862745098,
+          "average_precision": 0.1972275817545056,
+          "brier": 0.05635453230061253
+        },
+        {
+          "seed": 2028,
+          "roc_auc": 0.7656442577030812,
+          "average_precision": 0.19639694093204227,
+          "brier": 0.05634440180731467
+        }
+      ],
+      "convergence_warnings": 0,
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.7103547300874781,
+          0.8154132843568361
+        ],
+        "average_precision": [
+          0.1306982307478574,
+          0.29448108177587545
+        ],
+        "brier": [
+          0.045160836371221064,
+          0.06748071459555537
+        ]
+      }
+    },
+    "mlp_multilevel_reduced": {
+      "pooled_oof": {
+        "roc_auc": 0.776218487394958,
+        "average_precision": 0.2020914163589999,
+        "brier": 0.05608218819641566
+      },
+      "per_seed": [
+        {
+          "seed": 2026,
+          "roc_auc": 0.7757843137254902,
+          "average_precision": 0.19949281534491997,
+          "brier": 0.05612233810636001
+        },
+        {
+          "seed": 2027,
+          "roc_auc": 0.7767787114845937,
+          "average_precision": 0.20321704556939169,
+          "brier": 0.05606593623027105
+        },
+        {
+          "seed": 2028,
+          "roc_auc": 0.7759663865546218,
+          "average_precision": 0.20355146007862066,
+          "brier": 0.05605956268478961
+        }
+      ],
+      "convergence_warnings": 0,
+      "patient_cluster_bootstrap_95ci": {
+        "roc_auc": [
+          0.7260847079611116,
+          0.8240318408291906
+        ],
+        "average_precision": [
+          0.13657501630236893,
+          0.2959327778966824
+        ],
+        "brier": [
+          0.04503358422223656,
+          0.06723453060111427
+        ]
+      }
+    }
+  },
+  "paired_auc_differences": {
+    "mlp_multilevel_minus_mlp_local": {
+      "estimate": 0.04064425770308122,
+      "ci95": [
+        0.002976236580702427,
+        0.08234470826660537
+      ]
+    },
+    "mlp_multilevel_minus_logistic_full": {
+      "estimate": -0.010644257703081195,
+      "ci95": [
+        -0.02438617460112398,
+        0.0028547100753215965
+      ]
+    },
+    "mlp_multilevel_reduced_minus_logistic_reduced": {
+      "estimate": -0.010294117647058787,
+      "ci95": [
+        -0.020752130122807,
+        -0.0003762430916886025
+      ]
+    }
+  },
+  "scope": "Exploratory same-cohort grouped CV with fixed architecture; reduced feature set motivated by prior same-cohort ablation. Not independent validation. Bootstrap on fixed predictions. Reference mask geometry, not raw images or direct neural compression."
+}
