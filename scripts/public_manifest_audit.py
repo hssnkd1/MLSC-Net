@@ -17,7 +17,9 @@ def probe(item):
         version=obj.get('version')
         if str(version)!=str(item['version']):
             return {'doi':item['doi'],'status':'version_unverified','returned_version':str(version)}
-        files=obj.get('files')
+        file_url='https://data.mendeley.com/public-api/datasets/'+item['id']+'/files?'+urlencode({'folder_id':'root','version':item['version']})
+        with urlopen(Request(file_url,headers={'Accept':'application/json','User-Agent':'MLSC-Net public dataset inventory'}),timeout=45) as r:
+            files=json.load(r)
         if not isinstance(files,list):
             return {'doi':item['doi'],'status':'metadata_only','verified_version':version}
         # Public dataset file names and checksums only; never include signed links.
