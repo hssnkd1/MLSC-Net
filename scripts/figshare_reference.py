@@ -28,18 +28,29 @@ def main():
                 entry={'id':f['id'],'size':f.get('size'),'extension':Path(f['name']).suffix.lower()}
                 if f.get('size',MAX_FILE+1)>MAX_FILE:
                     entry['status']='size_limit';result['files'].append(entry);continue
-                if not f.get('downloadUrl') or not f.get('supplied_md5'):
-                    entry['status']='missing_public_link_or_checksum';result['files'].append(entry);continue
+                # Official public downloader, using the file ID from the open article manifest.
+                url=f'https://figshare.com/ndownloader/files/{f["id"]}'
+                expected=f.get('supplied_md5') or f.get('computed_md5')
                 target=dest/(str(f['id'])+Path(f['name']).suffix)
                 try:
-                    with get(f['downloadUrl']) as r,target.open('wb') as out:
+                    with get(url) as r,target.open('wb') as out:
                         shutil.copyfileobj(r,out)
-                    h=hashlib.md5()
+                    h=hashlib.md5(); sha=hashlib.sha256()
                     with target.open('rb') as inp:
-                        for chunk in iter(lambda:inp.read(1024*1024),b''):h.update(chunk)
-                    if h.hexdigest()!=f['supplied_md5'].lower() or target.stat().st_size!=f['size']:
+                        for chunk in iter(lambda:inp.read(1024*1024),b''):
+                            h.update(chunk);sha.update(chunk)
+                    if (expected and h.hexdigest()!=expected.lower()) or target.stat().st_size!=f['size']:
                         target.unlink(missing_ok=True);entry['status']='integrity_failure'
-                    else:entry['status']='download_verified'
+                    else:
+                        entry['status']='download_verified' if expected else 'download_size_verified_only'
+                        entry['sha256_local']=sha.hexdigest()
+                        if target.suffix=='.zip':
+                            from zipfile import ZipFile
+                            with ZipFile(target) as z:
+                                names=[n for n in z.namelist() if not n.endswith('/')]
+                                entry['archive_files']=len(names)
+                                from collections import Counter
+                                entry['archive_extensions']=dict(Counter(Path(n).suffix.lower() for n in names))
                 except (HTTPError,URLError,TimeoutError,OSError) as e:
                     target.unlink(missing_ok=True);entry['status']='download_failed';entry['error']=type(e).__name__
                 result['files'].append(entry)
