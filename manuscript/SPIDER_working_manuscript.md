@@ -1,0 +1,104 @@
+# Multilevel MRI-Derived Geometric Modeling of Lumbar Disc Herniation and Spinal Canal Narrowing
+
+**Working manuscript — completed SPIDER analysis only.** The broader original title remains conditional on acquisition of independently annotated stenosis and neural compression outcomes.
+
+## Abstract
+Quantitative MRI provides an opportunity to examine associations between lumbar disc morphology and canal geometry across adjacent spinal levels. This retrospective computational study investigated whether neighboring-level geometric information improves classification of radiologically annotated disc herniation. Reference segmentation masks and clinical gradings from the public SPIDER dataset were analyzed. Physical-coordinate measurements comprised disc volume, superior–inferior extent and a canal slab area proxy. Five patient-disjoint folds were used to compare logistic regression and a small multilayer perceptron with local and multilevel features. Patient-cluster bootstrap intervals were calculated on fixed out-of-fold predictions. Among 218 patients, 447 masks and 1,090 disc-level observations were analyzed; 70 discs were labeled as herniated. Herniation was associated with a 17.92% lower level-adjusted geometric mean canal area proxy (95% CI, −26.06% to −7.81%; 1,041 complete observations). Full multilevel logistic regression achieved ROC-AUC 0.7766 versus 0.7304 for local geometry (paired difference 0.0462; 95% CI, 0.0076–0.0841). A reduced multilevel model achieved ROC-AUC 0.7865 and average precision 0.2108 in exploratory same-cohort ablation. The corresponding reduced neural model achieved ROC-AUC 0.7762. Adjacent-level geometry may provide complementary information for disc-level herniation classification. These findings concern reference-mask geometry and internal validation; clinical stenosis severity, direct neural compression and external generalizability were not established.
+
+**Keywords:** lumbar MRI; disc herniation; quantitative geometry; multilevel modeling; patient-grouped validation; spinal canal.
+
+## 1. Introduction
+Lumbar disc herniation is a morphological abnormality that may coexist with canal or foraminal narrowing. Imaging features and clinical symptoms should not be treated as interchangeable. Standard nomenclature distinguishes herniation from generalized disc bulging [1]. MRI grading systems for central canal stenosis also rely on anatomical relationships that are not captured by a single geometric measurement [2]. Consequently, a quantitative model should distinguish morphological labels, geometric proxies and independently adjudicated clinical endpoints.
+
+Public MRI resources such as SPIDER [3,4] provide reference segmentations and radiological gradings. The question examined here is whether neighboring disc geometry improves a transparent disc-level classifier beyond the anatomical level and local morphology. This is not a claim of priority over all prior multilevel imaging methods; a systematic literature review remains necessary. The study contributes a reproducible physical-coordinate pipeline, a controlled local-versus-multilevel comparison and patient-aware uncertainty analysis.
+
+## 2. Materials and methods
+### 2.1 Data and cohort
+SPIDER version 4 [3,4] was acquired from Zenodo, with MD5 verification of the official metadata and mask archives. The grading table contained 1,520 unique patient–level rows across all annotated levels. The primary analysis used relative caudal-to-cranial disc labels 1–5, not universal absolute vertebral names. Reference masks, not automatically segmented raw MR images, formed the model input. Multiple series were aggregated by within-patient, within-level feature medians. All clinical rows remained local to the runner; only aggregate reports were retained.
+
+### 2.2 Geometric formulation
+Let M_{pi} denote the voxels of disc i for patient p, and let T be the physical voxel-to-world linear transform. Disc volume is
+
+V_{pi} = |M_{pi}| |det(T)|. (1)
+
+Equation (1) accounts for voxel spacing and image orientation. Let z denote the superior–inferior physical coordinate and δz the projected voxel support. The superior–inferior extent is
+
+D_{pi} = max(z) − min(z) + δz. (2)
+
+Equation (2) is not a perpendicular anatomical disc height. With z_{pi} the median disc coordinate and C the canal mask, a slab area proxy is
+
+Ahat_{pi} = |det(T)| / h × sum_{v in C} 1[z_{pi}−h/2 ≤ z_v < z_{pi}+h/2]. (3)
+
+The slab length h was fixed at 10 mm. Equation (3) was evaluated only when the slab was covered by the observed canal coordinate range. This metric is not the clinical axial thecal-sac area, intraneural pressure or nerve-root deformation.
+
+### 2.3 Multilevel model
+The local feature vector contains the relative level, volume, extent and canal proxy. The multilevel vector appends the geometric measurements from immediate cranial and caudal neighbors within the same patient. The classifier estimates
+
+P(Y_{pi}=1 | x) = sigmoid(b + βᵀ x_{pi} + γ₋ᵀ x_{p,i−1} + γ₊ᵀ x_{p,i+1}). (4)
+
+Y is the radiological herniation label. Neighbor features are not causal interactions. The implemented pipeline includes median imputation with missingness indicators, standardization and L2-regularized logistic regression. The reduced exploratory model excludes SI extent. Baselines comprise level-only logistic regression, local logistic regression and local random forest. Small MLPs with 16 and 8 tanh hidden units, L-BFGS and fixed alpha=10 were compared using three fixed seeds; predictions were averaged. All imputation, scaling and fitting occurred inside the training folds.
+
+### 2.4 Evaluation and association analysis
+Five stratified group folds separated patients. Pooled out-of-fold ROC-AUC, average precision and Brier score were computed. For the original comparison 500 patient-cluster bootstrap draws of fixed out-of-fold predictions estimated intervals; the neural benchmark used 1,000. These intervals do not include full model-refitting variability. For the canal association, complete observations were analyzed using
+
+log(Ahat_{pi}) = a + b_H Y_{pi} + Σ_{j=2}^5 b_j 1[i=j] + ε_{pi}. (5)
+
+The adjusted geometric mean difference is 100(exp(b_H)−1) percent. Equation (5) adjusts for relative level only. Patient-cluster bootstrap used 2,000 draws. Sensitivity analyses removed relative level 1 or SI extent. Reduced feature choices are exploratory and not independently validated.
+
+## 3. Results
+### 3.1 Clinical inventory
+Across all annotated levels, the dataset contained 72 herniated discs among 1,520 grading rows. Among 218 patients, 65 had at least one recorded herniation; six had two or more. The primary five-level geometric cohort contained 1,090 discs and 70 positive labels (6.42%). Thus the study evaluates disc-level classification using neighboring geometry, not a dedicated multilevel-herniation diagnostic endpoint.
+
+### 3.2 Quantitative geometry
+Table 1 summarizes median geometric measurements. Canal proxy availability was 1,041/1,090; all 49 missing measurements occurred at relative level 1.
+
+**Table 1. Median geometric measurements by relative level.**
+
+| Level | Volume (mm³) | SI extent (mm) | Canal proxy (mm²) | Canal n |
+|---|---:|---:|---:|---:|
+| 1 | 7981.45 | 23.90 | 133.45 | 169 |
+| 2 | 9443.34 | 15.25 | 161.79 | 218 |
+| 3 | 9264.79 | 11.74 | 167.82 | 218 |
+| 4 | 8304.64 | 11.82 | 200.10 | 218 |
+| 5 | 6626.54 | 11.93 | 232.76 | 218 |
+
+The adjusted geometric mean canal proxy was 17.92% lower for herniated discs (95% CI −26.06% to −7.81%; 67 positives among 1,041 observations). Excluding level 1 yielded −20.22% (95% CI −31.37% to −7.52%; 49 positives among 872 observations).
+
+### 3.3 Classification
+Table 2 reports pooled patient-grouped out-of-fold metrics; no threshold-based diagnostic claims are made.
+
+**Table 2. Model comparison on the five-level SPIDER cohort.**
+
+| Model | ROC-AUC | AP | Brier |
+|---|---:|---:|---:|
+| Level only | 0.6955 | 0.0999 | 0.05878 |
+| Local logistic | 0.7304 | 0.1360 | 0.05812 |
+| Local random forest | 0.7281 | 0.1442 | 0.05828 |
+| Multilevel logistic | 0.7766 | 0.1954 | 0.05642 |
+| Reduced multilevel logistic | 0.7865 | 0.2108 | 0.05556 |
+| Local MLP | 0.7253 | 0.1301 | 0.05805 |
+| Multilevel MLP | 0.7660 | 0.1967 | 0.05636 |
+| Reduced multilevel MLP | 0.7762 | 0.2021 | 0.05608 |
+
+The original multilevel-versus-local logistic AUC difference was 0.0462 (95% CI 0.0076–0.0841). Multilevel MLP versus local MLP improved AUC by 0.0406 (95% CI 0.0030–0.0823). The reduced MLP underperformed reduced logistic regression by 0.0103 AUC (95% CI −0.0208 to −0.0004).
+
+Excluding level 1 gave reduced multilevel logistic AUC 0.8027 but AP 0.2247, compared with local reduced AP 0.2536. The multilevel advantage therefore depends on the analysis population and metric.
+
+## 4. Discussion
+Adjacent-level geometry improved the original local logistic and MLP comparators on the same cohort. The modest absolute AP values and small number of positive discs caution against clinical deployment. The simpler reduced logistic model achieved the best full-cohort metrics among tested models, but the reduction was motivated by same-cohort exploration and requires independent confirmation. No neural superiority is established.
+
+Several factors limit interpretation: segmentation reference masks may encode pathology-associated shape; missing canal measurements are concentrated at one level; SI extent is an orientation-sensitive measurement; transitional anatomy complicates absolute numbering; radiological herniation is not necessarily symptomatic; the association model controls only relative level; internal cross-validation is not external validation. The data contain too few patients with multiple recorded herniations for a dedicated multilevel disease classifier. Direct root compression and clinically graded stenosis were not tested. The proposed expansion to a separately annotated axial cohort is not part of these reported results.
+
+## 5. Conclusion
+MRI-derived multilevel geometry provides an interpretable basis for exploratory disc-level herniation classification. The observed associations and local-versus-multilevel comparison justify further independent evaluation, but do not demonstrate clinical diagnostic performance for stenosis or direct neural compression.
+
+## Data and code availability
+SPIDER v4 is available at https://doi.org/10.5281/zenodo.10159290. Code and aggregate outputs are stored at https://github.com/hssnkd1/MLSC-Net (private at the time of drafting; public availability must not be claimed until access is changed). Exact execution reports: results/multilevel_cv.json, results/robustness.json and results/neural_cv.json. No new participants were recruited by this computational study. Institutional ethics requirements, authorship, funding and competing-interest declarations must be confirmed before submission.
+
+## References (verified starter sources; literature review to be expanded)
+[1] Fardon et al. Lumbar disc nomenclature: version 2.0. The Spine Journal, 2014. https://doi.org/10.1016/j.spinee.2014.04.022
+[2] A new grading system of lumbar central canal stenosis on MRI. Skeletal Radiology. https://doi.org/10.1007/s00256-011-1102-x
+[3] Lumbar spine segmentation in MR images: a dataset and challenge. Scientific Data, 2024. https://doi.org/10.1038/s41597-024-03090-w
+[4] SPIDER dataset version 4. Zenodo. https://doi.org/10.5281/zenodo.10159290
+
+**Status:** Working methods and results manuscript; not submission-ready. No fabricated results from external cohorts.
