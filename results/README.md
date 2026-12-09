@@ -33,3 +33,9 @@
 - Removing SI extent improves full-cohort multilevel ROC-AUC from 0.776597 to 0.786513 (AP 0.210803); this is exploratory same-cohort feature selection. With level 1 excluded, reduced multilevel ROC-AUC 0.802688 but AP 0.224726 is below reduced local AP 0.253602. No universal superiority claim.
 - All missing canal proxy measurements occur at relative level 1 (49/218). Complete-case association is adjusted for relative level only, not a causal or diagnostic analysis.
 - A fixed small MLP benchmark (`scripts/neural_cv.py`) has been implemented; results require successful workflow completion.
+
+## Neural benchmark
+- Successful run: https://github.com/hssnkd1/MLSC-Net/actions/runs/48401963575; exact output archived as `neural_cv.json`.
+- Local MLP ROC-AUC 0.725308; multilevel MLP 0.765952; reduced multilevel MLP 0.776218. Full logistic 0.776597; reduced logistic 0.786513 (AP 0.210803, Brier 0.055562). No convergence warnings. MLP predictions averaged over three fixed seeds.
+- Paired multilevel minus local MLP AUC difference 0.040644 (95% fixed-OOF patient bootstrap interval [0.002976,0.082345]); reduced MLP minus reduced logistic -0.010294 ([-0.020752,-0.000376]). No neural superiority claim. Reduced model is a candidate selected using exploratory same-cohort ablation, not independently validated.
+- External cohort acquisition and label harmonization remain separate; see `docs/external_validation_protocol.md`.
