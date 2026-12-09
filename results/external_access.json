@@ -1,0 +1,20 @@
+{
+  "datasets": [
+    {
+      "doi": "10.17632/p3r4xd2488.2",
+      "status": "http_error",
+      "http_status": 401
+    },
+    {
+      "doi": "10.17632/wjxkrkxhb8.1",
+      "status": "http_error",
+      "http_status": 401
+    },
+    {
+      "doi": "10.17632/rgb77xm3jf.3",
+      "status": "http_error",
+      "http_status": 401
+    }
+  ],
+  "scope": "Manifest access check only. No clinical data downloaded, no cross-dataset validation."
+}
