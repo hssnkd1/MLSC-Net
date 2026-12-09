@@ -6,6 +6,7 @@ on:
       - '.github/workflows/figshare-reference.yml'
       - 'scripts/figshare_reference.py'
       - 'scripts/figshare_schema.py'
+      - 'scripts/nerve_reference_geometry.py'
 permissions:
   contents: read
 jobs:
@@ -20,10 +21,12 @@ jobs:
       - run: python -m pip install openpyxl==3.1.5
       - run: python scripts/figshare_reference.py
       - run: python scripts/figshare_schema.py
+      - run: python scripts/nerve_reference_geometry.py
       - uses: actions/upload-artifact@v4
         with:
           name: figshare-acquisition
           path: |
             results/figshare_acquisition.json
             results/figshare_schema.json
+            results/nerve_reference_geometry.json
           if-no-files-found: error
