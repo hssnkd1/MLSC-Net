@@ -1,0 +1,98 @@
+{
+  "dataset": "10.6084/m9.figshare.c.7372564",
+  "counts": {
+    "root_files": 196
+  },
+  "markup_types": {
+    "Fiducial": 196
+  },
+  "n_subjects_with_valid_roots": 14,
+  "n_unique_subject_level_side_roots": 196,
+  "by_level": {
+    "L1|point_cloud_diameter_mm": {
+      "n": 14,
+      "median": 64.99954348784102,
+      "min": 56.14937142022655,
+      "max": 92.70218715596783
+    },
+    "L1|si_span_mm": {
+      "n": 14,
+      "median": 63.542170368608296,
+      "min": 54.51665161719242,
+      "max": 92.09935114884581
+    },
+    "L2|point_cloud_diameter_mm": {
+      "n": 14,
+      "median": 86.60016816281494,
+      "min": 71.49533124084334,
+      "max": 113.37192894736087
+    },
+    "L2|si_span_mm": {
+      "n": 14,
+      "median": 85.43924685848465,
+      "min": 69.03304460748853,
+      "max": 112.19198314925879
+    },
+    "L3|point_cloud_diameter_mm": {
+      "n": 14,
+      "median": 93.38355649694569,
+      "min": 68.22869927156795,
+      "max": 110.37439006805491
+    },
+    "L3|si_span_mm": {
+      "n": 14,
+      "median": 92.56898648670327,
+      "min": 66.55745191669203,
+      "max": 108.57077208029568
+    },
+    "L4|point_cloud_diameter_mm": {
+      "n": 14,
+      "median": 83.33955414760231,
+      "min": 62.10733431129549,
+      "max": 93.98610553166196
+    },
+    "L4|si_span_mm": {
+      "n": 14,
+      "median": 82.66798860654357,
+      "min": 60.827505110556814,
+      "max": 93.15499364046673
+    },
+    "L5|point_cloud_diameter_mm": {
+      "n": 14,
+      "median": 78.80628392793069,
+      "min": 53.07240297199574,
+      "max": 86.04541003231132
+    },
+    "L5|si_span_mm": {
+      "n": 14,
+      "median": 77.53749780995363,
+      "min": 52.13181131414589,
+      "max": 85.36653123048762
+    },
+    "S1|point_cloud_diameter_mm": {
+      "n": 14,
+      "median": 70.18164614395613,
+      "min": 44.032206661044924,
+      "max": 82.03202745515657
+    },
+    "S1|si_span_mm": {
+      "n": 14,
+      "median": 69.78397069938823,
+      "min": 43.3225698138437,
+      "max": 81.49175964599556
+    },
+    "S2|point_cloud_diameter_mm": {
+      "n": 14,
+      "median": 63.86476033428582,
+      "min": 36.04289583760162,
+      "max": 75.01599232990381
+    },
+    "S2|si_span_mm": {
+      "n": 14,
+      "median": 63.35763535108538,
+      "min": 35.58044780548528,
+      "max": 74.49263337810598
+    }
+  },
+  "scope": "Healthy reference geometry only. Point-cloud diameter and SI span are not root thickness or compression. Control polygon is not interpolated anatomical arc length. Bilateral median per subject before aggregation."
+}
