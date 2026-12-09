@@ -1,0 +1,20 @@
+{
+  "datasets": [
+    {
+      "doi": "10.17632/p3r4xd2488.2",
+      "status": "metadata_only",
+      "verified_version": 2
+    },
+    {
+      "doi": "10.17632/wjxkrkxhb8.1",
+      "status": "metadata_only",
+      "verified_version": 1
+    },
+    {
+      "doi": "10.17632/rgb77xm3jf.3",
+      "status": "request_failed",
+      "error_type": "TimeoutError"
+    }
+  ],
+  "scope": "Public website manifest check only; no clinical files downloaded."
+}
