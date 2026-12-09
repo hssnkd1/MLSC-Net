@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/reference-figures.yml'
+      - 'scripts/fetch_reference_figures.py'
 permissions:
   contents: read
 jobs:
