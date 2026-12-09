@@ -17,8 +17,12 @@ jobs:
           python-version: '3.11'
       - name: Check documented public dataset API
         run: python scripts/external_access.py
+      - name: Inspect published website manifest
+        run: python scripts/public_manifest_audit.py
       - uses: actions/upload-artifact@v4
         with:
           name: external-access
-          path: results/external_access.json
+          path: |
+            results/external_access.json
+            results/public_manifest_audit.json
           if-no-files-found: error
