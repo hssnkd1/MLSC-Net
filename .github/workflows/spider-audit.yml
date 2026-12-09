@@ -1,0 +1,29 @@
+name: SPIDER metadata acquisition and audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spider-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Acquire and verify clinical metadata
+        run: python scripts/download_data.py --mode metadata
+      - name: Audit
+        run: python scripts/audit_metadata.py
+      - name: Preserve aggregate report only
+        uses: actions/upload-artifact@v4
+        with:
+          name: spider-metadata-audit
+          path: results/metadata_audit.json
+          if-no-files-found: error
