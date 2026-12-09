@@ -1,4 +1,4 @@
-# MLSC-Net — v0.1 research repository starter
+# MLSC-Net — v0.2 clinical data acquisition
 
 Mathematical Modeling and MRI-Based Quantitative Analysis of Multilevel Spinal Disc Herniation, Spinal Canal Stenosis, and Neural Compression.
 
@@ -20,7 +20,7 @@ python scripts/download_data.py --mode all
 python -m unittest discover -s tests -v
 ```
 
-All files are checked against the MD5 checksums recorded in the data manifest. Metadata audit produces only aggregate row counts, field names and blank counts. The downloader has local fixture tests; clinical data have not been downloaded or analyzed in this starter release.
+All files are checked against the MD5 checksums recorded in the data manifest. Metadata audit produces only aggregate row counts, field names and blank counts. The downloader has local fixture tests; the metadata files were downloaded and MD5-verified on GitHub Actions (run 48399584895). The aggregate audit is archived in results/metadata_audit.json. The extended workflow also requests the verified segmentation mask archive and calculates aggregate clinical distributions.
 
 ## Planned research modules (not implemented yet)
 - Physical-coordinate mask geometry and level mapping, patient-wise MRI series selection.
@@ -28,4 +28,7 @@ All files are checked against the MD5 checksums recorded in the data manifest. M
 - MRI segmentation and classification, external validation on compatible labels.
 - Results, figures, tables, manuscript and reproducibility documentation.
 
-No clinical results or accuracy claims are included in v0.1.
+No clinical predictive accuracy claims are made. The current results describe dataset acquisition and quality auditing only.
+
+## Reproducible acquisition workflow
+See [GitHub Actions](https://github.com/hssnkd1/MLSC-Net/actions/workflows/spider-audit.yml). Run manually from the Actions tab, or the workflow starts on changes to its own file. Only aggregate JSON reports are uploaded as artifacts. Raw clinical files are not committed.
