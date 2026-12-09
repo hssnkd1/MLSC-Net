@@ -1,0 +1,48 @@
+{
+  "dataset": "10.6084/m9.figshare.c.7372564",
+  "csv_header_patterns": {
+    "Number of slice|CNR": 28,
+    "Number of slice|SNR": 28
+  },
+  "csv_data_row_count_distribution": {
+    "4": 10,
+    "5": 18,
+    "71": 2,
+    "72": 4,
+    "80": 22
+  },
+  "csv_width_distribution": {
+    "2": 56
+  },
+  "empty_csv": 0,
+  "json_top_level_key_patterns": {
+    "@schema|markups": 2316
+  },
+  "coordinate_system_counts": {
+    "LPS": 2316
+  },
+  "xlsx_sheet_shapes": [
+    {
+      "rows": 34,
+      "columns": 15,
+      "first_row_types": [
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str"
+      ]
+    }
+  ],
+  "scope": "Healthy anatomical reference schema inspection only. No pathology, mechanical compression or clinical predictions."
+}
