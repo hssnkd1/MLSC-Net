@@ -3,7 +3,7 @@
 **Working manuscript — completed SPIDER analysis only.** The broader original title remains conditional on acquisition of independently annotated stenosis and neural compression outcomes.
 
 ## Abstract
-Quantitative MRI provides an opportunity to examine associations between lumbar disc morphology and canal geometry across adjacent spinal levels. This retrospective computational study investigated whether neighboring-level geometric information improves classification of radiologically annotated disc herniation. Reference segmentation masks and clinical gradings from the public SPIDER dataset were analyzed. Physical-coordinate measurements comprised disc volume, superior–inferior extent and a canal slab area proxy. Five patient-disjoint folds were used to compare logistic regression and a small multilayer perceptron with local and multilevel features. Patient-cluster bootstrap intervals were calculated on fixed out-of-fold predictions. Among 218 patients, 447 masks and 1,090 disc-level observations were analyzed; 70 discs were labeled as herniated. Herniation was associated with a 17.92% lower level-adjusted geometric mean canal area proxy (95% CI, −26.06% to −7.81%; 1,041 complete observations). Full multilevel logistic regression achieved ROC-AUC 0.7766 versus 0.7304 for local geometry (paired difference 0.0462; 95% CI, 0.0076–0.0841). A reduced multilevel model achieved ROC-AUC 0.7865 and average precision 0.2108 in exploratory same-cohort ablation. The corresponding reduced neural model achieved ROC-AUC 0.7762. Adjacent-level geometry may provide complementary information for disc-level herniation classification. These findings concern reference-mask geometry and internal validation; clinical stenosis severity, direct neural compression and external generalizability were not established.
+Quantitative MRI provides an opportunity to examine associations between lumbar disc morphology and canal geometry across adjacent spinal levels. This retrospective computational study investigated whether neighboring-level geometric information improves classification of radiologically annotated disc herniation. Reference segmentation masks and clinical gradings from the public SPIDER dataset were analyzed. Physical-coordinate measurements comprised disc volume, superior–inferior extent and a canal slab area proxy. Five patient-disjoint folds were used to compare logistic regression and a small multilayer perceptron with local and multilevel features. Patient-cluster bootstrap intervals were calculated on fixed out-of-fold predictions. Among 218 patients, 447 masks and 1,090 disc-level observations were analyzed; 70 discs were labeled as herniated. Herniation was associated with a 17.92% lower level-adjusted geometric mean canal area proxy (95% CI, −26.06% to −7.81%; 1,041 complete observations). Full multilevel logistic regression achieved ROC-AUC 0.7766 versus 0.7304 for local geometry (paired difference 0.0462; 95% CI, 0.0076–0.0841). A reduced multilevel model achieved ROC-AUC 0.7865 and average precision 0.2108 in exploratory same-cohort ablation. The corresponding reduced neural model achieved ROC-AUC 0.7762. Nested patient-grouped feature and regularization selection yielded ROC-AUC 0.7778 versus 0.7310 for local geometry and average precision 0.2093 versus 0.1346. Adjacent-level geometry may provide complementary information for disc-level herniation classification. These findings concern reference-mask geometry and internal validation; clinical stenosis severity, direct neural compression and external generalizability were not established.
 
 **Keywords:** lumbar MRI; disc herniation; quantitative geometry; multilevel modeling; patient-grouped validation; spinal canal.
 
@@ -108,6 +108,24 @@ Thus the empirical first-order dominance of one level at all grade thresholds im
 
 L4–L5 exhibited the largest empirical exceedance proportion at all thresholds, with a minimum margin over any other level of 20.77, 14.77 and 9.30 percentage points, respectively. The counts are not patient-level prevalence and do not establish statistical significance, direct compression, or transportability. The SPIDER relative level numbering is not automatically mapped to this absolute level numbering. Different datasets and units of observation preclude pooling.
 
+### 3.5 Nested validation of feature-set and regularization selection
+
+To reduce optimism from choosing reduced features on the same data, a nested patient-grouped experiment selected full versus reduced feature sets and regularization C ∈ {0.01, 0.1, 1, 10} by pooled inner-fold average precision. Four inner folds were contained within each of five outer training partitions. All preprocessing was fitted inside the relevant training partition. Table 4 presents pooled outer-fold predictions.
+
+**Table 4. Nested patient-grouped validation.**
+
+| Model | ROC-AUC | Average precision | Brier score |
+|---|---:|---:|---:|
+| Level only | 0.6959 | 0.1026 | 0.05882 |
+| Local geometry | 0.7310 | 0.1346 | 0.05821 |
+| Multilevel geometry | 0.7778 | 0.2093 | 0.05579 |
+
+The paired multilevel-minus-local differences were 0.04676 in ROC-AUC (95% patient-cluster interval [0.00826, 0.08794]), 0.07472 in average precision ([0.01870, 0.14825]), and −0.00241 in Brier score ([−0.00513, 0.00009]). These 2,000 bootstrap draws operate on fixed outer-fold predictions, not fully refitted nested pipelines. Candidate feature sets were informed by earlier analyses of this cohort; no independent validation is implied. These nested estimates are the principal comparison; fixed-model and ablation results are secondary.
+
+### 3.6 Healthy nerve-root reference inventory
+
+An independent open anatomical dataset of 14 healthy adults [6] was acquired from Figshare. A verified subset contains 56 two-column CSV files (28 SNR and 28 CNR files, with rows indexed by slice), 2,316 Slicer markup JSON files declaring LPS coordinates, and an XLSX workbook with one sheet (34 rows, 15 columns). The CSV files describe image quality, not root mechanical measurements. The reference archive is not a disease cohort and does not establish neural compression. Detailed coordinate-based root analysis is separate from the SPIDER classifier; no root geometry results are claimed before validation.
+
 ## 4. Discussion
 Adjacent-level geometry improved the original local logistic and MLP comparators on the same cohort. The modest absolute AP values and small number of positive discs caution against clinical deployment. The simpler reduced logistic model achieved the best full-cohort metrics among tested models, but the reduction was motivated by same-cohort exploration and requires independent confirmation. No neural superiority is established.
 
@@ -126,5 +144,7 @@ SPIDER v4 is available at https://doi.org/10.5281/zenodo.10159290. Code and aggr
 [4] SPIDER dataset version 4. Zenodo. https://doi.org/10.5281/zenodo.10159290
 
 [5] AISSLab, Medical Spine Sagittal MRI Dataset for Segmentation and Foraminal Stenosis detection, version 3, https://doi.org/10.17632/rgb77xm3jf.3. Published aggregate table source: https://github.com/AISSLab2025/LSS-MRI-AISSLab-Dataset. Later release counts may differ.
+
+[6] An open-access lumbosacral spine MRI dataset with enhanced spinal nerve root structure resolution. Scientific Data, 2024. https://doi.org/10.1038/s41597-024-03919-4. Data: https://doi.org/10.6084/m9.figshare.c.7372564.
 
 **Status:** Working methods and results manuscript; not submission-ready. No fabricated results from external cohorts.
