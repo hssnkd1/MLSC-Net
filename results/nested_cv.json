@@ -1,0 +1,190 @@
+{
+  "n_patients": 218,
+  "n_discs": 1090,
+  "n_positive": 70,
+  "models": {
+    "level": {
+      "pooled_oof": {
+        "roc_auc": 0.6958823529411764,
+        "average_precision": 0.10263053045929396,
+        "brier": 0.05881851686982911
+      },
+      "ci95": {
+        "roc_auc": [
+          0.6376019870562367,
+          0.7489216891209924
+        ],
+        "average_precision": [
+          0.07870197812396003,
+          0.1383924411216059
+        ],
+        "brier": [
+          0.04751312914743926,
+          0.07068933006398674
+        ]
+      },
+      "selected": [
+        {
+          "outer_fold": 1,
+          "features": "level",
+          "C": 0.1,
+          "inner_ap": 0.0949334258627505
+        },
+        {
+          "outer_fold": 2,
+          "features": "level",
+          "C": 1,
+          "inner_ap": 0.11705189296950809
+        },
+        {
+          "outer_fold": 3,
+          "features": "level",
+          "C": 0.1,
+          "inner_ap": 0.10194833141683915
+        },
+        {
+          "outer_fold": 4,
+          "features": "level",
+          "C": 0.1,
+          "inner_ap": 0.09292930542343217
+        },
+        {
+          "outer_fold": 5,
+          "features": "level",
+          "C": 0.01,
+          "inner_ap": 0.11099103971424791
+        }
+      ]
+    },
+    "local": {
+      "pooled_oof": {
+        "roc_auc": 0.7310224089635855,
+        "average_precision": 0.1345513330599783,
+        "brier": 0.05820633000649547
+      },
+      "ci95": {
+        "roc_auc": [
+          0.6742611407415029,
+          0.7868372071040013
+        ],
+        "average_precision": [
+          0.09732498901846383,
+          0.19634586663880452
+        ],
+        "brier": [
+          0.047052153891829054,
+          0.06983688042374028
+        ]
+      },
+      "selected": [
+        {
+          "outer_fold": 1,
+          "features": "reduced",
+          "C": 1,
+          "inner_ap": 0.0997048220808703
+        },
+        {
+          "outer_fold": 2,
+          "features": "full",
+          "C": 10,
+          "inner_ap": 0.1620719878311509
+        },
+        {
+          "outer_fold": 3,
+          "features": "full",
+          "C": 10,
+          "inner_ap": 0.15211709838528437
+        },
+        {
+          "outer_fold": 4,
+          "features": "full",
+          "C": 1,
+          "inner_ap": 0.1382552864707335
+        },
+        {
+          "outer_fold": 5,
+          "features": "reduced",
+          "C": 1,
+          "inner_ap": 0.1594904623322946
+        }
+      ]
+    },
+    "multilevel": {
+      "pooled_oof": {
+        "roc_auc": 0.7777871148459383,
+        "average_precision": 0.20927323980623952,
+        "brier": 0.05579470903397967
+      },
+      "ci95": {
+        "roc_auc": [
+          0.7230275843213998,
+          0.8287106781775703
+        ],
+        "average_precision": [
+          0.14169252759171705,
+          0.30750998483475717
+        ],
+        "brier": [
+          0.04536269885649994,
+          0.06684003063953624
+        ]
+      },
+      "selected": [
+        {
+          "outer_fold": 1,
+          "features": "full",
+          "C": 10,
+          "inner_ap": 0.14036135045388026
+        },
+        {
+          "outer_fold": 2,
+          "features": "reduced",
+          "C": 1,
+          "inner_ap": 0.23323410768870564
+        },
+        {
+          "outer_fold": 3,
+          "features": "reduced",
+          "C": 1,
+          "inner_ap": 0.17740313514616263
+        },
+        {
+          "outer_fold": 4,
+          "features": "full",
+          "C": 10,
+          "inner_ap": 0.2014167140311516
+        },
+        {
+          "outer_fold": 5,
+          "features": "reduced",
+          "C": 1,
+          "inner_ap": 0.21629942624991155
+        }
+      ]
+    }
+  },
+  "paired_multilevel_minus_local": {
+    "roc_auc": {
+      "estimate": 0.04676470588235282,
+      "ci95": [
+        0.00826215514345465,
+        0.08793931017005881
+      ]
+    },
+    "average_precision": {
+      "estimate": 0.07472190674626122,
+      "ci95": [
+        0.018703254027174335,
+        0.14825038077546074
+      ]
+    },
+    "brier": {
+      "estimate": -0.0024116209725158003,
+      "ci95": [
+        -0.005132861542858223,
+        0.00009147073721164862
+      ]
+    }
+  },
+  "scope": "Nested CV with feature set and C selection restricted to inner folds. Candidate sets informed by prior analyses on same cohort; not an untouched external test. Bootstrap on fixed OOF predictions."
+}
