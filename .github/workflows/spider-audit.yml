@@ -18,12 +18,16 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Acquire and verify clinical metadata
-        run: python scripts/download_data.py --mode metadata
+        run: python scripts/download_data.py --mode masks
       - name: Audit
         run: python scripts/audit_metadata.py
+      - name: Clinical grade and mask inventory
+        run: python scripts/clinical_inventory.py
       - name: Preserve aggregate report only
         uses: actions/upload-artifact@v4
         with:
           name: spider-metadata-audit
-          path: results/metadata_audit.json
+          path: |
+            results/metadata_audit.json
+            results/clinical_inventory.json
           if-no-files-found: error
