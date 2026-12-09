@@ -1,34 +1,33 @@
-# MLSC-Net — v0.2 clinical data acquisition
+# MLSC-Net — v1.3 research manuscript and reproducibility
 
-Mathematical Modeling and MRI-Based Quantitative Analysis of Multilevel Spinal Disc Herniation, Spinal Canal Stenosis, and Neural Compression.
+Multilevel MRI-derived geometric modeling of lumbar disc herniation and spinal narrowing. This research repository contains separate, complementary analyses, not a validated patient-specific neural compression system.
 
-## Data provenance
-- SPIDER v4, van der Graaf et al., Zenodo: https://doi.org/10.5281/zenodo.10159290 (CC BY 4.0).
-- Associated Scientific Data article: https://doi.org/10.1038/s41597-024-03090-w.
-- RSNA LumbarDISC, future external evaluation: https://www.kaggle.com/competitions/rsna-2024-lumbar-spine-degenerative-classification/data (separate access and reuse terms apply).
+## Completed analyses
+- SPIDER v4 (https://doi.org/10.5281/zenodo.10159290): 218 patients, 447 reference masks, 1,090 disc observations; 70 positive herniation labels. Nested patient-grouped CV: multilevel ROC-AUC 0.7778, AP 0.2093; local 0.7310, 0.1346.
+- AISSLab v3 (https://doi.org/10.17632/rgb77xm3jf.3): archived 2,979 aggregate foraminal annotations. L4-L5 dominates all ordinal exceedance thresholds descriptively. This is not patient-level validation. Later releases differ.
+- Figshare healthy reference (https://doi.org/10.6084/m9.figshare.c.7372564): 196 verified root landmark sets from 14 healthy adults. Landmark extent, not thickness or compression.
+- Dimensionless Euler-Bernoulli/Winkler surrogate: 18 hypothetical cases, second-order numerical convergence. Not calibrated to patient tissue or loads.
 
-Raw MRI and patient-level records are not committed. Download from the canonical provider. Cite both SPIDER references and retain attribution. SPIDER provides sagittal segmentations and per-disc degeneration labels, not a direct ground truth of neural compression. A geometric proxy is not a clinical pressure measurement.
-
-## Run (Python 3.10+; no third-party dependencies for this starter)
+## Reproduction
+Use Python 3.11 and the dependency versions specified in each GitHub Actions workflow.
 
 ```bash
-python scripts/download_data.py --mode metadata
-python scripts/audit_metadata.py
-python scripts/download_data.py --mode masks
-# Optional full dataset (about 3.8 GB):
-python scripts/download_data.py --mode all
+python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 scikit-learn==1.6.1 SimpleITK==2.5.0 openpyxl==3.1.5
 python -m unittest discover -s tests -v
+python scripts/download_data.py --mode masks
+python scripts/audit_metadata.py
+python scripts/clinical_inventory.py
+python scripts/extract_geometry.py
+python scripts/multilevel_cv.py
+python scripts/robustness.py
+python scripts/neural_cv.py
+python scripts/nested_cv.py
+python scripts/aisslab_aggregate.py
+python scripts/ordinal_dominance.py
+python scripts/figshare_reference.py
+python scripts/figshare_schema.py
+python scripts/nerve_reference_geometry.py
+python scripts/mechanical_surrogate.py
 ```
 
-All files are checked against the MD5 checksums recorded in the data manifest. Metadata audit produces only aggregate row counts, field names and blank counts. The downloader has local fixture tests; the metadata files were downloaded and MD5-verified on GitHub Actions (run 48399584895). The aggregate audit is archived in results/metadata_audit.json. The extended workflow also requests the verified segmentation mask archive and calculates aggregate clinical distributions.
-
-## Planned research modules (not implemented yet)
-- Physical-coordinate mask geometry and level mapping, patient-wise MRI series selection.
-- Independent and multilevel statistical models; patient-grouped splits and confidence intervals.
-- MRI segmentation and classification, external validation on compatible labels.
-- Results, figures, tables, manuscript and reproducibility documentation.
-
-No clinical predictive accuracy claims are made. The current results describe dataset acquisition and quality auditing only.
-
-## Reproducible acquisition workflow
-See [GitHub Actions](https://github.com/hssnkd1/MLSC-Net/actions/workflows/spider-audit.yml). Run manually from the Actions tab, or the workflow starts on changes to its own file. Only aggregate JSON reports are uploaded as artifacts. Raw clinical files are not committed.
+See [results](results/README.md), [workflows](.github/workflows), and [working manuscript](manuscript/SPIDER_working_manuscript.md). Raw clinical images and patient-level rows are not committed. External axial disease data require authorized access; no direct pathological neural compression or clinical stenosis prediction has been validated. The repository is private; access for review must be arranged. Author declarations require confirmation.
