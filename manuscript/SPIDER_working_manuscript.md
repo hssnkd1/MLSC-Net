@@ -124,7 +124,21 @@ The paired multilevel-minus-local differences were 0.04676 in ROC-AUC (95% patie
 
 ### 3.6 Healthy nerve-root reference inventory
 
-An independent open anatomical dataset of 14 healthy adults [6] was acquired from Figshare. A verified subset contains 56 two-column CSV files (28 SNR and 28 CNR files, with rows indexed by slice), 2,316 Slicer markup JSON files declaring LPS coordinates, and an XLSX workbook with one sheet (34 rows, 15 columns). The CSV files describe image quality, not root mechanical measurements. The reference archive is not a disease cohort and does not establish neural compression. Detailed coordinate-based root analysis is separate from the SPIDER classifier; no root geometry results are claimed before validation.
+An independent open anatomical dataset of 14 healthy adults [6] was acquired from Figshare. A verified subset contains 56 two-column CSV files (28 SNR and 28 CNR files, with rows indexed by slice), 2,316 Slicer markup JSON files declaring LPS coordinates, and an XLSX workbook with one sheet (34 rows, 15 columns). The CSV files describe image quality, not root mechanical measurements. The reference archive is not a disease cohort and does not establish neural compression. All 196 nerve-root landmark files (14 subjects × 7 levels × 2 sides) passed the coordinate checks. Because the markups were Fiducial point sets rather than explicitly ordered curves, we computed the maximum Euclidean distance between annotated points, D=max_{a,b}||r_a−r_b||₂, and superior–inferior span, Z=max_a z_a−min_a z_a. Neither is nerve-root thickness, arc length, or compression. Each subject's bilateral median was computed first, followed by the cohort median. Table 5 summarizes these descriptive values.
+
+**Table 5. Healthy nerve-root landmark extents (mm; 14 subjects at each level).**
+
+| Root | Median maximum inter-landmark distance | Median SI span |
+|---|---:|---:|
+| L1 | 65.00 | 63.54 |
+| L2 | 86.60 | 85.44 |
+| L3 | 93.38 | 92.57 |
+| L4 | 83.34 | 82.67 |
+| L5 | 78.81 | 77.54 |
+| S1 | 70.18 | 69.78 |
+| S2 | 63.86 | 63.36 |
+
+These values reflect the spatial extent of the annotated landmarks, not a normative clinical threshold. The subjects are unrelated to the SPIDER or AISSLab cohorts, and spinal nerve-root labels are distinct from disc-level labels. No cross-cohort geometric alignment or diagnosis is attempted. Exact report: results/nerve_reference_geometry.json; execution: https://github.com/hssnkd1/MLSC-Net/actions/runs/48405319576.
 
 ## 4. Discussion
 Adjacent-level geometry improved the original local logistic and MLP comparators on the same cohort. The modest absolute AP values and small number of positive discs caution against clinical deployment. The simpler reduced logistic model achieved the best full-cohort metrics among tested models, but the reduction was motivated by same-cohort exploration and requires independent confirmation. No neural superiority is established.
