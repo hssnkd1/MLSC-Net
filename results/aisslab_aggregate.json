@@ -1,0 +1,67 @@
+{
+  "source": "https://github.com/AISSLab2025/LSS-MRI-AISSLab-Dataset",
+  "dataset_doi": "10.17632/rgb77xm3jf.4",
+  "n_annotations": 2979,
+  "grade_totals": {
+    "normal": 2009,
+    "mild": 508,
+    "moderate": 254,
+    "severe": 208
+  },
+  "by_level": {
+    "L1-L2": {
+      "n": 571,
+      "normal": 538,
+      "mild": 28,
+      "moderate": 5,
+      "severe": 0,
+      "any_stenosis_pct": 5.779334500875657,
+      "moderate_or_severe_pct": 0.8756567425569177,
+      "mean_normalized_ordinal_burden": 0.022183304144775248
+    },
+    "L2-L3": {
+      "n": 686,
+      "normal": 573,
+      "mild": 77,
+      "moderate": 22,
+      "severe": 14,
+      "any_stenosis_pct": 16.472303206997086,
+      "moderate_or_severe_pct": 5.247813411078718,
+      "mean_normalized_ordinal_burden": 0.07920310981535471
+    },
+    "L3-L4": {
+      "n": 795,
+      "normal": 475,
+      "mild": 163,
+      "moderate": 95,
+      "severe": 62,
+      "any_stenosis_pct": 40.25157232704402,
+      "moderate_or_severe_pct": 19.748427672955973,
+      "mean_normalized_ordinal_burden": 0.2259958071278826
+    },
+    "L4-L5": {
+      "n": 649,
+      "normal": 253,
+      "mild": 172,
+      "moderate": 113,
+      "severe": 111,
+      "any_stenosis_pct": 61.016949152542374,
+      "moderate_or_severe_pct": 34.514637904468415,
+      "mean_normalized_ordinal_burden": 0.3754494093477144
+    },
+    "L5-S1": {
+      "n": 278,
+      "normal": 170,
+      "mild": 68,
+      "moderate": 19,
+      "severe": 21,
+      "any_stenosis_pct": 38.84892086330935,
+      "moderate_or_severe_pct": 14.388489208633093,
+      "mean_normalized_ordinal_burden": 0.2026378896882494
+    }
+  },
+  "any_stenosis_pct": 32.561262168512926,
+  "moderate_or_severe_pct": 15.508559919436053,
+  "mean_normalized_ordinal_burden": 0.18350676960948864,
+  "scope": "Published aggregate annotation counts transcribed from official README table. No patient-level records accessed; not independent validation or direct neural compression. Ordinal score assumes equally spaced research categories."
+}
