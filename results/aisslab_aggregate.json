@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/AISSLab2025/LSS-MRI-AISSLab-Dataset",
-  "dataset_doi": "10.17632/rgb77xm3jf.4",
+  "dataset_doi": "10.17632/rgb77xm3jf.3",
   "n_annotations": 2979,
   "grade_totals": {
     "normal": 2009,
