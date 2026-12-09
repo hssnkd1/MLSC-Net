@@ -140,6 +140,22 @@ An independent open anatomical dataset of 14 healthy adults [6] was acquired fro
 
 These values reflect the spatial extent of the annotated landmarks, not a normative clinical threshold. The subjects are unrelated to the SPIDER or AISSLab cohorts, and spinal nerve-root labels are distinct from disc-level labels. No cross-cohort geometric alignment or diagnosis is attempted. Exact report: results/nerve_reference_geometry.json; execution: https://github.com/hssnkd1/MLSC-Net/actions/runs/48405319576.
 
+### 3.7 Illustrative dimensionless mechanical sensitivity experiment
+
+A simply supported Euler–Bernoulli beam on a Winkler foundation [7] was used as a mathematical surrogate for transverse loading. Let x=Lξ, u=Lw, κ=kL⁴/(EI), and f=qL³/(EI). The dimensionless boundary-value problem is w''''+κw=f on (0,1), with w=w''=0 at both endpoints (8). The imposed load consists of one or two unit-amplitude Gaussian peaks at ξ=0.35 and optionally 0.65. Foundation stiffness κ ∈ {0,100,1000} and normalized width s ∈ {0.04,0.08,0.12} were varied. The observed healthy landmark SI spans are recorded only as reference coordinate scales; they are not beam lengths or calibrated mechanical inputs.
+
+The finite-difference Dirichlet Laplacian A has eigenvalues λ_j=4n² sin²(jπ/(2n)), j=1,...,n−1. Equation (8) is discretized as (A²+κI)w=f and diagonalized by the orthonormal discrete sine transform. The positive eigenvalues establish invertibility for κ≥0. A manufactured sine solution at κ=100 verified second-order convergence: relative L2 errors were 7.9270e−4, 1.9817e−4, 4.9541e−5, 1.2385e−5 and 3.0963e−6 at n=32,64,128,256,512, respectively. Observed orders were approximately 2.0000. The 18 loading scenarios yielded relative 512-versus-1024-grid differences below 5.21e−6. Superposition residual was 1.06e−17.
+
+**Table 6. Normalized peak response for fixed Gaussian width 0.08.**
+
+| κ | Single load max abs(w) | Double load max abs(w) | Single max abs(w'') | Double max abs(w'') |
+|---:|---:|---:|---:|---:|
+| 0 | 0.00358069 | 0.00711597 | 0.03967885 | 0.06980734 |
+| 100 | 0.00179657 | 0.00351467 | 0.02305005 | 0.03425449 |
+| 1000 | 0.00038345 | 0.00063672 | 0.00840411 | 0.00686512 |
+
+The double-load scenario applies twice the approximate total load at equal peak amplitude, rather than holding total force fixed. Larger support stiffness reduced peak response for these scenarios; peak curvature did not invariably increase with a second load. These are hypothetical nondimensional outputs, not MRI-measured displacement, nerve strain, tissue stress, contact pressure or patient-specific results. The verification establishes numerical correctness of this idealization only. It is not evidence of actual neural compression or measured mechanical coupling among disc levels. Full report: results/mechanical_surrogate.json; run https://github.com/hssnkd1/MLSC-Net/actions/runs/48405830643.
+
 ## 4. Discussion
 Adjacent-level geometry improved the original local logistic and MLP comparators on the same cohort. The modest absolute AP values and small number of positive discs caution against clinical deployment. The simpler reduced logistic model achieved the best full-cohort metrics among tested models, but the reduction was motivated by same-cohort exploration and requires independent confirmation. No neural superiority is established.
 
@@ -160,5 +176,7 @@ SPIDER v4 is available at https://doi.org/10.5281/zenodo.10159290. Code and aggr
 [5] AISSLab, Medical Spine Sagittal MRI Dataset for Segmentation and Foraminal Stenosis detection, version 3, https://doi.org/10.17632/rgb77xm3jf.3. Published aggregate table source: https://github.com/AISSLab2025/LSS-MRI-AISSLab-Dataset. Later release counts may differ.
 
 [6] An open-access lumbosacral spine MRI dataset with enhanced spinal nerve root structure resolution. Scientific Data, 2024. https://doi.org/10.1038/s41597-024-03919-4. Data: https://doi.org/10.6084/m9.figshare.c.7372564.
+
+[7] Stress-Based FEM in the Problem of Bending of Euler–Bernoulli and Timoshenko Beams Resting on Elastic Foundation. https://pmc.ncbi.nlm.nih.gov/articles/PMC7832909/.
 
 **Status:** Working methods and results manuscript; not submission-ready. No fabricated results from external cohorts.
