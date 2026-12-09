@@ -44,3 +44,7 @@
 - `nested_cv.json`: run 48404359914; ROC-AUC 0.777787 vs 0.731022, AP 0.209273 vs 0.134551 for multilevel vs local. Candidate sets informed by prior same-cohort exploration.
 - `figshare_schema.json`: run 48405128532; 56 image-quality CSVs, 2,316 LPS markup JSONs.
 - `nerve_reference_geometry.json`: run 48405319576; 196 valid fiducial root landmark sets in 14 healthy subjects. Maximum inter-landmark distance and SI span, not thickness, arc length, or compression. No disease validation.
+
+## Dimensionless mechanical sensitivity
+- Successful run https://github.com/hssnkd1/MLSC-Net/actions/runs/48405830643; exact output `mechanical_surrogate.json`.
+- 18 hypothetical scenarios; verified second-order convergence and linear superposition. Loads and support stiffness are arbitrary normalized inputs; double loads are not force-matched to single loads. The model is an idealized beam, not a calibrated neural compression model.
