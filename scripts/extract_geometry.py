@@ -88,15 +88,22 @@ def main():
                     features[(patient,level)][key].append(v)
     if unmatched or failed or not features:
         raise RuntimeError(f'Unmatched filenames={unmatched}, failed masks={failed}, matched discs={len(features)}')
-    aggregate=defaultdict(list); joined=0
+    aggregate=defaultdict(list); joined=0; local_rows=[]
     for (patient,level),fields in features.items():
         g=grade[patient,level]
         joined+=1
+        local_rows.append({'patient':patient,'level':level,'herniation':g['Disc herniation'].strip(),**{k:float(np.median(v)) for k,v in fields.items()}})
         for k,v in fields.items():
             val=float(np.median(v))
             aggregate[(str(level),k,'all')].append(val)
             if g['Disc herniation'].strip() in ('0','1'):
                 aggregate[(str(level),k,'herniation_'+g['Disc herniation'].strip())].append(val)
+    local = ROOT/'data'/'processed'/'geometry.csv'
+    local.parent.mkdir(parents=True,exist_ok=True)
+    columns=['patient','level','herniation','disc_volume_mm3','disc_si_extent_mm','canal_si_slab_area_proxy_mm2']
+    with local.open('w',newline='',encoding='utf-8') as f:
+        w=csv.DictWriter(f,fieldnames=columns)
+        w.writeheader(); w.writerows(local_rows)
     # Suppress small clinical subgroups (<5). Source label numbers retained.
     report={'dataset_doi':manifest['doi'],'masks_read':n,
             'matched_patient_disc_pairs':joined,'matched_patients':len({p for p,l in features}),
