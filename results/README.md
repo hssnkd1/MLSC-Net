@@ -18,3 +18,11 @@
 - 447 masks read; 218 patients; 1,090 matched patient-level discs, 1,041 canal proxy observations.
 - `geometry_by_level.csv` transcribes selected medians and counts from the verified artifact. Missing subgroup values indicate suppression for n<5. Level 1 SI extent is unusually large and must be investigated; SI extent is not perpendicular disc height. The canal slab metric is not clinically measured axial thecal-sac area.
 - The new multilevel experiment uses only geometry and relative level as predictors of herniation, with grouped CV. No clinical stenosis or nerve compression accuracy is claimed.
+
+## Multilevel classification experiment
+- Verified run: https://github.com/hssnkd1/MLSC-Net/actions/runs/48400928138; artifact 16333975160.
+- 218 patients, 1,090 discs, 70 positive labels. Five patient-disjoint folds, fixed hyperparameters.
+- Pooled out-of-fold ROC-AUC: level-only 0.6955042; local geometry 0.7304062; multilevel geometry 0.7765966; local random forest 0.7280952.
+- Paired AUC improvement multilevel minus local 0.0461905 (patient bootstrap on fixed predictions, 95% CI [0.0075581, 0.0840926]). Average precision 0.1954402 for multilevel vs 0.1360289 for local.
+- Full machine-readable report: `multilevel_cv.json`. Internal exploratory classification from reference masks, not independent clinical diagnostic validation. Direct neural compression/clinical stenosis outcomes remain unavailable.
+- `scripts/robustness.py` tests level-adjusted canal proxy association and exclusion of level 1 / SI extent; its workflow is separate.
