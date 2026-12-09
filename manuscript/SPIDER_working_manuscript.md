@@ -84,6 +84,30 @@ The original multilevel-versus-local logistic AUC difference was 0.0462 (95% CI 
 
 Excluding level 1 gave reduced multilevel logistic AUC 0.8027 but AP 0.2247, compared with local reduced AP 0.2536. The multilevel advantage therefore depends on the analysis population and metric.
 
+### 3.4 Secondary descriptive ordinal analysis of published foraminal stenosis counts
+
+The 2,979 annotations described in the AISSLab v3 release [5] were analyzed as an aggregate table, not as independent patients or as an external test of the SPIDER classifier. For a level i and grade threshold k, define
+
+T_i(k) = sum_{j=k}^3 N_{ij} / sum_{j=0}^3 N_{ij}, k = 1, 2, 3. (6)
+
+For any nondecreasing finite ordinal score w, summation by parts yields
+
+E[w(Y_i)] = w(0) + sum_{k=1}^3 [w(k)−w(k−1)] T_i(k). (7)
+
+Thus the empirical first-order dominance of one level at all grade thresholds implies dominance of its expected score for every nondecreasing scoring rule. This avoids relying on equally spaced severity categories. Table 3 reports the exceedance proportions.
+
+**Table 3. Published foraminal stenosis annotation distributions and computed exceedance proportions.**
+
+| Level | Annotations | Any stenosis (%) | Moderate or severe (%) | Severe (%) |
+|---|---:|---:|---:|---:|
+| L1–L2 | 571 | 5.78 | 0.88 | 0.00 |
+| L2–L3 | 686 | 16.47 | 5.25 | 2.04 |
+| L3–L4 | 795 | 40.25 | 19.75 | 7.80 |
+| L4–L5 | 649 | 61.02 | 34.51 | 17.10 |
+| L5–S1 | 278 | 38.85 | 14.39 | 7.55 |
+
+L4–L5 exhibited the largest empirical exceedance proportion at all thresholds, with a minimum margin over any other level of 20.77, 14.77 and 9.30 percentage points, respectively. The counts are not patient-level prevalence and do not establish statistical significance, direct compression, or transportability. The SPIDER relative level numbering is not automatically mapped to this absolute level numbering. Different datasets and units of observation preclude pooling.
+
 ## 4. Discussion
 Adjacent-level geometry improved the original local logistic and MLP comparators on the same cohort. The modest absolute AP values and small number of positive discs caution against clinical deployment. The simpler reduced logistic model achieved the best full-cohort metrics among tested models, but the reduction was motivated by same-cohort exploration and requires independent confirmation. No neural superiority is established.
 
@@ -100,5 +124,7 @@ SPIDER v4 is available at https://doi.org/10.5281/zenodo.10159290. Code and aggr
 [2] A new grading system of lumbar central canal stenosis on MRI. Skeletal Radiology. https://doi.org/10.1007/s00256-011-1102-x
 [3] Lumbar spine segmentation in MR images: a dataset and challenge. Scientific Data, 2024. https://doi.org/10.1038/s41597-024-03090-w
 [4] SPIDER dataset version 4. Zenodo. https://doi.org/10.5281/zenodo.10159290
+
+[5] AISSLab, Medical Spine Sagittal MRI Dataset for Segmentation and Foraminal Stenosis detection, version 3, https://doi.org/10.17632/rgb77xm3jf.3. Published aggregate table source: https://github.com/AISSLab2025/LSS-MRI-AISSLab-Dataset. Later release counts may differ.
 
 **Status:** Working methods and results manuscript; not submission-ready. No fabricated results from external cohorts.
