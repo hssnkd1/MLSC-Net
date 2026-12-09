@@ -1,0 +1,66 @@
+{
+  "source": "data/aisslab_published_counts.csv",
+  "version_note": "The 2,979 annotation release is described at https://doi.org/10.17632/rgb77xm3jf.3; later releases may differ. Counts are aggregate annotations, not patients.",
+  "thresholds": [
+    "any stenosis",
+    "moderate or severe",
+    "severe"
+  ],
+  "levels": [
+    {
+      "level": "L1-L2",
+      "n": 571,
+      "tail": [
+        0.05779334500875657,
+        0.008756567425569177,
+        0
+      ]
+    },
+    {
+      "level": "L2-L3",
+      "n": 686,
+      "tail": [
+        0.16472303206997085,
+        0.052478134110787174,
+        0.02040816326530612
+      ]
+    },
+    {
+      "level": "L3-L4",
+      "n": 795,
+      "tail": [
+        0.4025157232704403,
+        0.19748427672955976,
+        0.0779874213836478
+      ]
+    },
+    {
+      "level": "L4-L5",
+      "n": 649,
+      "tail": [
+        0.6101694915254238,
+        0.34514637904468415,
+        0.17103235747303544
+      ]
+    },
+    {
+      "level": "L5-S1",
+      "n": 278,
+      "tail": [
+        0.38848920863309355,
+        0.14388489208633093,
+        0.07553956834532374
+      ]
+    }
+  ],
+  "comparison": {
+    "level": "L4-L5",
+    "dominates_all_other_levels": true,
+    "minimum_margin_by_threshold": [
+      0.2076537682549835,
+      0.1476621023151244,
+      0.09304493608938764
+    ]
+  },
+  "scope": "Descriptive empirical first-order stochastic dominance on released aggregate counts, valid for any nondecreasing scoring of ordinal grades; no patient-level significance or inference."
+}
