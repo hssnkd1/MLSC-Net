@@ -4,12 +4,13 @@ on:
   push:
     paths:
       - '.github/workflows/external-access.yml'
+      - 'scripts/public_manifest_audit.py'
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
