@@ -39,3 +39,8 @@
 - Local MLP ROC-AUC 0.725308; multilevel MLP 0.765952; reduced multilevel MLP 0.776218. Full logistic 0.776597; reduced logistic 0.786513 (AP 0.210803, Brier 0.055562). No convergence warnings. MLP predictions averaged over three fixed seeds.
 - Paired multilevel minus local MLP AUC difference 0.040644 (95% fixed-OOF patient bootstrap interval [0.002976,0.082345]); reduced MLP minus reduced logistic -0.010294 ([-0.020752,-0.000376]). No neural superiority claim. Reduced model is a candidate selected using exploratory same-cohort ablation, not independently validated.
 - External cohort acquisition and label harmonization remain separate; see `docs/external_validation_protocol.md`.
+
+## Nested validation and healthy reference geometry
+- `nested_cv.json`: run 48404359914; ROC-AUC 0.777787 vs 0.731022, AP 0.209273 vs 0.134551 for multilevel vs local. Candidate sets informed by prior same-cohort exploration.
+- `figshare_schema.json`: run 48405128532; 56 image-quality CSVs, 2,316 LPS markup JSONs.
+- `nerve_reference_geometry.json`: run 48405319576; 196 valid fiducial root landmark sets in 14 healthy subjects. Maximum inter-landmark distance and SI span, not thickness, arc length, or compression. No disease validation.
